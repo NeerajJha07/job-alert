@@ -14,127 +14,67 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; PersonalJobMonitor/1.0)"}
 INDIA = re.compile(
     r"\b(india|bengaluru|bangalore|hyderabad|pune|gurugram|gurgaon|chennai|noida|mumbai|delhi)\b", re.I)
 
-# ---- 1) What monitor.py uses today (copy of its config) ----
+# ---- 1) What monitor.py uses today (synced with your current monitor.py) ----
 CURRENT = [
-    # ("greenhouse", "stripe"), ("greenhouse", "anthropic"), ("greenhouse", "databricks"),
-    # ("greenhouse", "mongodb"), ("greenhouse", "twilio"),
-    # ("greenhouse", "razorpaysoftwareprivatelimited"),
-    # ("greenhouse", "cloudflare"),
-    # ("greenhouse", "harness"),
-    # ("greenhouse", "coupang"),
-    # ("greenhouse", "ethoslife"),
-    # ("lever", "cred"), ("lever", "meesho"),("lever", "hevodata"),
-    # ("ashby", "openai"),
-    # ("ashby", "composio"),
-    # ("ashby", "aiprise"),
-    # ("ashby", "elevenlabs"),
-    # ("ashby", "Kognitos"),
-    # ("smartrecruiters", "SWIGGY"), ("smartrecruiters", "Freshworks"),("smartrecruiters", "PHONEPELIMITED"),
+    # Greenhouse
+    ("greenhouse", "stripe"),
+    ("greenhouse", "anthropic"),
+    ("greenhouse", "databricks"),
+    ("greenhouse", "mongodb"),
+    ("greenhouse", "twilio"),
+    ("greenhouse", "razorpaysoftwareprivatelimited"),
+    ("greenhouse", "groww"),
+    ("greenhouse", "okta"),
+    ("greenhouse", "rubrik"),
+    ("greenhouse", "gitlab"),
+    ("greenhouse", "elastic"),
+    ("greenhouse", "airbnb"),
+    ("greenhouse", "coinbase"),
+    ("greenhouse", "datadog"),
+    ("greenhouse", "observeai"),
+    ("greenhouse", "figma"),
+    ("greenhouse", "scaleai"),
+    ("greenhouse", "coupang"),
+    ("greenhouse", "ethoslife"),
+    ("greenhouse", "zscaler"),
+    ("greenhouse", "samsara"),
+    ("greenhouse", "newrelic"),
+    ("greenhouse", "legion"),
+    ("greenhouse", "cleoindia"),
+    ("greenhouse", "superapp"),
+    ("greenhouse", "coursera"),
 
+    # Lever
+    ("lever", "cred"),
+    ("lever", "meesho"),
+    ("lever", "zeta"),
+    ("lever", "hevodata"),
+    ("lever", "paytm"),
+    ("lever", "fampay"),
 
-    # # Greenhouse
-    # ("greenhouse", "zscaler"),
-    # ("greenhouse", "coursera"),
-    # ("greenhouse", "legion"),
-    # ("greenhouse", "superapp"),
-    # ("greenhouse", "cleoindia"),
-    # ("greenhouse", "postman"),
-    # ("greenhouse", "browserstack"),
-    # ("greenhouse", "confluent"),
-    # ("greenhouse", "cohesity"),
-    # ("greenhouse", "rippling"),
-    # ("greenhouse", "doordash"),
-    # ("greenhouse", "dropbox"),
-    # ("greenhouse", "pinterest"),
-    # ("greenhouse", "hubspot"),
-    # ("greenhouse", "intercom"),
-    # ("greenhouse", "samsara"),
-    # ("greenhouse", "cockroachlabs"),
-    # ("greenhouse", "newrelic"),
-    # ("greenhouse", "pagerduty"),
-    # ("greenhouse", "affirm"),
-    # ("greenhouse", "brex"),
-    # ("greenhouse", "retool"),
-    # ("greenhouse", "vercel"),
+    # Ashby
+    ("ashby", "openai"),
+    ("ashby", "sarvam"),
+    ("ashby", "snowflake"),
+    ("ashby", "notion"),
+    ("ashby", "composio"),
+    ("ashby", "aiprise"),
+    ("ashby", "elevenlabs"),
+    ("ashby", "Kognitos"),
+    ("ashby", "harvey"),
+    ("ashby", "supa"),
+    ("ashby", "overview"),
 
-    # # Lever
-    # ("lever", "spotify"),
-    # ("lever", "plaid"),
-    # ("lever", "palantir"),
-    # ("lever", "docusign"),
-    # ("lever", "fampay"),
-    # ("lever", "paytm"),
-    # ("lever", "dream11"),
-    # ("lever", "khatabook"),
-
-    # # Ashby
-    # ("ashby", "supa"),
-    # ("ashby", "overview"),
-    # ("ashby", "perplexity"),
-    # ("ashby", "cohere"),
-    # ("ashby", "ramp"),
-    # ("ashby", "deel"),
-    # ("ashby", "linear"),
-    # ("ashby", "supabase"),
-    # ("ashby", "replit"),
-    # ("ashby", "harvey"),
-
-    # # SmartRecruiters
-    # ("smartrecruiters", "Visa"),
-    # ("smartrecruiters", "BoschGroup"),
-    # ("smartrecruiters", "Skechers"),
-    # ("smartrecruiters", "ServiceNow"),
-
-    # Greenhouse (Top-paying Big Tech, AI labs & remote-first SaaS)
-("greenhouse", "anthropic"),
-("greenhouse", "stripe"),
-("greenhouse", "databricks"),
-("greenhouse", "airbnb"),
-("greenhouse", "coinbase"),
-("greenhouse", "figma"),
-("greenhouse", "datadog"),
-("greenhouse", "cloudflare"),
-("greenhouse", "vercel"),
-("greenhouse", "gitlab"),
-("greenhouse", "dropbox"),
-("greenhouse", "doordash"),
-("greenhouse", "rippling"),
-("greenhouse", "rubrik"),
-("greenhouse", "confluent"),
-("greenhouse", "mongodb"),
-("greenhouse", "elastic"),
-("greenhouse", "scaleai"),
-("greenhouse", "cockroachlabs"),
-("greenhouse", "brex"),
-("greenhouse", "affirm"),
-("greenhouse", "retool"),
-("greenhouse", "pinterest"),
-("greenhouse", "twilio"),
-
-# Ashby (High-paying AI startups & remote-first dev tools)
-("ashby", "openai"),
-("ashby", "perplexity"),
-("ashby", "cohere"),
-("ashby", "elevenlabs"),
-("ashby", "supabase"),
-("ashby", "linear"),
-("ashby", "ramp"),
-("ashby", "deel"),
-("ashby", "notion"),
-("ashby", "snowflake"),
-("ashby", "replit"),
-("ashby", "harvey"),
-
-# Lever (High-paying global & India product teams)
-("lever", "palantir"),
-("lever", "plaid"),
-("lever", "spotify"),
-("lever", "cred"),
-
-
-
-
+    # SmartRecruiters
+    ("smartrecruiters", "SWIGGY"),
+    ("smartrecruiters", "Freshworks"),
+    ("smartrecruiters", "grab"),
+    ("smartrecruiters", "unacademy"),
+    ("smartrecruiters", "cars24"),
+    ("smartrecruiters", "PHONEPELIMITED"),
+    ("smartrecruiters", "BoschGroup"),
 ]
+
 CURRENT_WORKDAY = [
     ("NVIDIA", "nvidia.wd5.myworkdayjobs.com", "nvidia", "NVIDIAExternalCareerSite"),
     ("Salesforce", "salesforce.wd12.myworkdayjobs.com", "salesforce", "External_Career_Site"),
@@ -145,8 +85,6 @@ CURRENT_WORKDAY = [
     ("PayPal", "paypal.wd1.myworkdayjobs.com", "paypal", "jobs"),
     ("Adobe", "adobe.wd5.myworkdayjobs.com", "adobe", "external_experienced"),
     ("Target", "target.wd5.myworkdayjobs.com", "target", "targetcareers"),
-
-    # Workday
     ("Cisco", "cisco.wd5.myworkdayjobs.com", "cisco", "Cisco_Careers"),
     ("JioStar", "jiostar.wd102.myworkdayjobs.com", "jiostar", "JioStar"),
     ("Sabre", "sabre.wd1.myworkdayjobs.com", "sabre", "confidential"),
@@ -155,44 +93,51 @@ CURRENT_WORKDAY = [
     ("Accenture", "accenture.wd103.myworkdayjobs.com", "accenture", "AccentureCareers"),
     ("Visa", "visa.wd5.myworkdayjobs.com", "visa", "Visa"),
     ("Morgan Stanley", "ms.wd5.myworkdayjobs.com", "ms", "private"),
-
-
-# Workday (Top-paying large tech)
-    ("NVIDIA", "nvidia.wd5.myworkdayjobs.com", "nvidia", "NVIDIAExternalCareerSite"),
-    ("Salesforce", "salesforce.wd12.myworkdayjobs.com", "salesforce", "External_Career_Site"),
-    ("Adobe", "adobe.wd5.myworkdayjobs.com", "adobe", "external_experienced"),
-    ("PayPal", "paypal.wd1.myworkdayjobs.com", "paypal", "jobs"),
-
+    ("Broadcom", "broadcom.wd1.myworkdayjobs.com", "broadcom", "External_Career"),
+    ("Intuit", "intuit.wd1.myworkdayjobs.com", "intuit", "Intuit"),
+    ("ServiceNow", "servicenow.wd1.myworkdayjobs.com", "servicenow", "Careers"),
+    ("Autodesk", "autodesk.wd1.myworkdayjobs.com", "autodesk", "Ext"),
+    ("Qualcomm", "qualcomm.wd5.myworkdayjobs.com", "qualcomm", "External"),
+    ("Red Hat", "redhat.wd5.myworkdayjobs.com", "redhat", "Jobs"),
+    ("Fidelity", "wd1.myworkdaysite.com", "fmr", "FidelityCareers"),
+    ("American Express", "aexp.wd1.myworkdayjobs.com", "aexp", "AEXP_External"),
+    ("BNY Mellon", "bnymellon.wd1.myworkdayjobs.com", "bnymellon", "External"),
+    ("Wells Fargo", "wd1.myworkdaysite.com", "WellsFargoJobs", "WellsFargoJobs"),
+    ("NatWest", "natwest.wd3.myworkdayjobs.com", "natwest", "NatWestGroup"),
+    ("Siemens", "siemens.wd3.myworkdayjobs.com", "siemens", "Jobs"),
+    ("Nike", "nike.wd1.myworkdayjobs.com", "nike", "nke"),
+    ("Adidas", "adidas.wd3.myworkdayjobs.com", "adidas", "adidasCareers"),
+    ("United Airlines", "ual.wd1.myworkdayjobs.com", "ual", "External"),
+    ("S&P Global", "spgi.wd5.myworkdayjobs.com", "spgi", "SPGI_Careers"),
+    ("eBay", "ebay.wd5.myworkdayjobs.com", "ebay", "apply"),
+    ("UKG", "ukg.wd1.myworkdayjobs.com", "ukg", "UKG"),
+    ("Ciena", "ciena.wd5.myworkdayjobs.com", "ciena", "Careers"),
+    ("Amdocs", "amdocs.wd3.myworkdayjobs.com", "amdocs", "AmdocsCareers"),
+    ("Optum", "optum.wd5.myworkdayjobs.com", "optum", "Optum"),
+    ("MathWorks", "mathworks.wd1.myworkdayjobs.com", "mathworks", "MathWorks"),
+    ("Expedia", "expedia.wd5.myworkdayjobs.com", "expedia", "search"),
 ]
 
-# ---- 2) Candidates to discover (edit freely). Each name is tried on all 4 platforms. ----
-# Slug guesses: lowercase, no spaces; add a custom slug here if a company uses something else.
+# ---- 2) Deduplicated candidates to discover (not yet in monitor.py) ----
 CANDIDATES = [
-    "groww", "zepto", "phonepe", "postman", "browserstack", "chargebee", "juspay",
-    "slice", "navi", "jupiter", "zeta", "uniphore", "observeai", "sarvam", "krutrim",
-    "airbnb", "cloudflare", "datadog", "elastic", "gitlab", "okta", "rubrik", "snowflake",
-    "confluent", "scaleai", "perplexity", "cohere", "pinecone", "figma", "notion",
-    "coinbase", "robinhood", "plaid", "brex", "ramp", "gojek", "grab", "sharechat",
-    "dream11", "dreamsports", "zomato", "urbancompany", "licious", "cars24", "spinny",
-    "lenskart", "nykaa", "ola", "rapido", "unacademy", "physicswallah", "upgrad",
-# High-signal Global & Indian Product / Tech
     "atlassian", "browserstack", "confluent", "github", "shopify", "slack",
     "square", "block", "stackoverflow", "rippling", "sprinklr", "cohesity",
     "nutanix", "paloaltonetworks", "postman", "instabase", "whatfix",
     "bloomreach", "sumologic", "cloudera", "juniper", "aviso", "hasura",
     "plivo", "egnyte", "findem", "sirion", "sirionlabs", "armorcode",
     "squadstack", "amagi", "quillbot", "galytix", "synaptic",
-    # Indian Consumer / Fintech / Unicorns
     "zepto", "zomato", "eternal", "sharechat", "mohalla", "licious",
     "spinny", "smallcase", "slice", "sliceit", "udaan", "healthifyme",
     "practo", "inmobi", "glance", "dunzo", "mygate", "winzo", "zupee",
     "dream11", "dreamsports", "shipsy", "delhivery", "urbancompany",
     "mobikwik", "freecharge", "snapmint", "insurancedekho", "carwale",
     "parkplus", "magicpin", "navi", "credflow", "mykaarma", "blackbuck",
-    # Global / International Hubs (note: filter by LOCATION_REGEX if outside India)
+    "chargebee", "juspay", "jupiter", "uniphore", "krutrim", "cloudflare",
+    "perplexity", "cohere", "pinecone", "robinhood", "plaid", "brex", "ramp",
+    "gojek", "lenskart", "nykaa", "ola", "rapido", "physicswallah", "upgrad",
     "spotify", "yelp", "zalando", "agoda", "booking", "bytedance",
     "doordash", "truecaller", "zoom", "groupon", "chegg", "fastretailing",
-    "arcesium", "deshaw", "towerresearch", "worldquant"   
+    "arcesium", "deshaw", "towerresearch", "worldquant",
 ]
 
 
