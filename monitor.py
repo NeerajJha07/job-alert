@@ -118,6 +118,8 @@ GREENHOUSE = {
     "cleoindia": "Cleo",
     "superapp": "SuperApp",
     "coursera": "Coursera",
+    "harness": "Harness",
+    "rippling": "Rippling",
 }
 LEVER = {
     "cred": "CRED",
@@ -193,6 +195,7 @@ WORKDAY = [
     ("Optum", "optum.wd5.myworkdayjobs.com", "optum", "Optum"),
     ("MathWorks", "mathworks.wd1.myworkdayjobs.com", "mathworks", "MathWorks"),
     ("Expedia", "expedia.wd5.myworkdayjobs.com", "expedia", "search"),
+    ("Citrix", "cloud.wd1.myworkdayjobs.com", "cloud", "CitrixCareers"),
 ]
 
 
