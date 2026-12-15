@@ -489,6 +489,10 @@ def fetch_amazon():
     return out
 
 
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
 def fetch_microsoft():
     """Fetches India jobs from Microsoft's public careers search API."""
     out, page = [], 1
@@ -502,6 +506,7 @@ def fetch_microsoft():
                 "pgSz": 100,
                 "o": "Recent",
             },
+            verify=False,
             timeout=25,
         )
         r.raise_for_status()
@@ -530,8 +535,13 @@ def fetch_microsoft():
 def fetch_uber():
     """Fetches India jobs from Uber's careers JSON endpoint."""
     r = session.post(
-        "https://www.uber.com/api/loadSearchJobsResults",
-        headers={"x-csrf-token": "x", "Content-Type": "application/json"},
+        "https://www.uber.com/en-IN/api/loadSearchJobsResults",
+        headers={
+            "x-csrf-token": "x",
+            "Content-Type": "application/json",
+            "Origin": "https://www.uber.com",
+            "Referer": "https://www.uber.com/in/en/careers/list/",
+        },
         json={
             "limit": 200,
             "page": 0,
