@@ -150,6 +150,7 @@ SMARTRECRUITERS = {
     "BoschGroup": "Bosch",
 }
 # (Display Name, host, tenant, site_name)
+# (Display Name, host, tenant, site_name)
 WORKDAY = [
     ("NVIDIA", "nvidia.wd5.myworkdayjobs.com", "nvidia", "NVIDIAExternalCareerSite"),
     ("Salesforce", "salesforce.wd12.myworkdayjobs.com", "salesforce", "External_Career_Site"),
@@ -168,6 +169,30 @@ WORKDAY = [
     ("Accenture", "accenture.wd103.myworkdayjobs.com", "accenture", "AccentureCareers"),
     ("Visa", "visa.wd5.myworkdayjobs.com", "visa", "Visa"),
     ("Morgan Stanley", "ms.wd5.myworkdayjobs.com", "ms", "private"),
+    # --- Paste your Batch 2 Workday picks below ---
+    ("Broadcom", "broadcom.wd1.myworkdayjobs.com", "broadcom", "External_Career"),
+    ("Intuit", "intuit.wd1.myworkdayjobs.com", "intuit", "Intuit"),
+    ("ServiceNow", "servicenow.wd1.myworkdayjobs.com", "servicenow", "Careers"),
+    ("Autodesk", "autodesk.wd1.myworkdayjobs.com", "autodesk", "Ext"),
+    ("Qualcomm", "qualcomm.wd5.myworkdayjobs.com", "qualcomm", "External"),
+    ("Red Hat", "redhat.wd5.myworkdayjobs.com", "redhat", "Jobs"),
+    ("Fidelity", "wd1.myworkdaysite.com", "fmr", "FidelityCareers"),
+    ("American Express", "aexp.wd1.myworkdayjobs.com", "aexp", "AEXP_External"),
+    ("BNY Mellon", "bnymellon.wd1.myworkdayjobs.com", "bnymellon", "External"),
+    ("Wells Fargo", "wd1.myworkdaysite.com", "WellsFargoJobs", "WellsFargoJobs"),
+    ("NatWest", "natwest.wd3.myworkdayjobs.com", "natwest", "NatWestGroup"),
+    ("Siemens", "siemens.wd3.myworkdayjobs.com", "siemens", "Jobs"),
+    ("Nike", "nike.wd1.myworkdayjobs.com", "nike", "nke"),
+    ("Adidas", "adidas.wd3.myworkdayjobs.com", "adidas", "adidasCareers"),
+    ("United Airlines", "ual.wd1.myworkdayjobs.com", "ual", "External"),
+    ("S&P Global", "spgi.wd5.myworkdayjobs.com", "spgi", "SPGI_Careers"),
+    ("eBay", "ebay.wd5.myworkdayjobs.com", "ebay", "apply"),
+    ("UKG", "ukg.wd1.myworkdayjobs.com", "ukg", "UKG"),
+    ("Ciena", "ciena.wd5.myworkdayjobs.com", "ciena", "Careers"),
+    ("Amdocs", "amdocs.wd3.myworkdayjobs.com", "amdocs", "AmdocsCareers"),
+    ("Optum", "optum.wd5.myworkdayjobs.com", "optum", "Optum"),
+    ("MathWorks", "mathworks.wd1.myworkdayjobs.com", "mathworks", "MathWorks"),
+    ("Expedia", "expedia.wd5.myworkdayjobs.com", "expedia", "search"),
 ]
 
 
