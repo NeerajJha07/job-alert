@@ -17,8 +17,6 @@ INDIA = re.compile(
 # ---- 1) What monitor.py uses today (synced with your current monitor.py) ----
 CURRENT = [
     # Greenhouse
-    ("greenhouse", "harness"),
-    ("greenhouse", "rippling"),
     ("greenhouse", "stripe"),
     ("greenhouse", "anthropic"),
     ("greenhouse", "databricks"),
