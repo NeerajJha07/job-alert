@@ -29,7 +29,7 @@ WORKDAY_BUDGET_SECONDS = 150 # max time spent listing Workday companies per run
 WORKDAY_PER_RUN = 6          # Workday companies fetched per run (oldest first, round-robin). Workday
                              # rate-limits GitHub's shared IPs, so we spread the load across runs.
 WORKDAY_DELAY = 2.5          # seconds between Workday requests
-BACKFILL_EXISTING = True     # True: alert for matching roles that ALREADY exist when a company is
+BACKFILL_EXISTING = False     # True: alert for matching roles that ALREADY exist when a company is
                              # first seen. False: silently record them, alert only on new postings.
 MAX_DESC_FETCHES_PER_RUN = 150  # cap on description downloads per run; the rest wait for the next run
 
