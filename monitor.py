@@ -118,8 +118,6 @@ GREENHOUSE = {
     "cleoindia": "Cleo",
     "superapp": "SuperApp",
     "coursera": "Coursera",
-    "harness": "Harness",
-    "rippling": "Rippling",
 }
 LEVER = {
     "cred": "CRED",
