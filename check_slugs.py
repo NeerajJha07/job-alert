@@ -175,6 +175,24 @@ CANDIDATES = [
     "coinbase", "robinhood", "plaid", "brex", "ramp", "gojek", "grab", "sharechat",
     "dream11", "dreamsports", "zomato", "urbancompany", "licious", "cars24", "spinny",
     "lenskart", "nykaa", "ola", "rapido", "unacademy", "physicswallah", "upgrad",
+# High-signal Global & Indian Product / Tech
+    "atlassian", "browserstack", "confluent", "github", "shopify", "slack",
+    "square", "block", "stackoverflow", "rippling", "sprinklr", "cohesity",
+    "nutanix", "paloaltonetworks", "postman", "instabase", "whatfix",
+    "bloomreach", "sumologic", "cloudera", "juniper", "aviso", "hasura",
+    "plivo", "egnyte", "findem", "sirion", "sirionlabs", "armorcode",
+    "squadstack", "amagi", "quillbot", "galytix", "synaptic",
+    # Indian Consumer / Fintech / Unicorns
+    "zepto", "zomato", "eternal", "sharechat", "mohalla", "licious",
+    "spinny", "smallcase", "slice", "sliceit", "udaan", "healthifyme",
+    "practo", "inmobi", "glance", "dunzo", "mygate", "winzo", "zupee",
+    "dream11", "dreamsports", "shipsy", "delhivery", "urbancompany",
+    "mobikwik", "freecharge", "snapmint", "insurancedekho", "carwale",
+    "parkplus", "magicpin", "navi", "credflow", "mykaarma", "blackbuck",
+    # Global / International Hubs (note: filter by LOCATION_REGEX if outside India)
+    "spotify", "yelp", "zalando", "agoda", "booking", "bytedance",
+    "doordash", "truecaller", "zoom", "groupon", "chegg", "fastretailing",
+    "arcesium", "deshaw", "towerresearch", "worldquant"   
 ]
 
 
