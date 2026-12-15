@@ -34,8 +34,8 @@ BACKFILL_EXISTING = True     # True: alert for matching roles that ALREADY exist
 MAX_DESC_FETCHES_PER_RUN = 150  # cap on description downloads per run; the rest wait for the next run
 
 # ---------- EXPERIENCE FILTER ----------
-MIN_YEARS = 1          # skip jobs whose MAXIMUM stated experience is below this ("0-2 years" still passes)
-MAX_YEARS = 4          # skip jobs whose MINIMUM stated experience is above this (99 = no limit)
+MIN_YEARS = 2          # skip jobs whose MAXIMUM stated experience is below this ("0-2 years" still passes)
+MAX_YEARS = 5          # skip jobs whose MINIMUM stated experience is above this (99 = no limit)
 ALLOW_UNKNOWN = True   # True: still alert when the posting doesn't state years of experience
 
 # ---------- HTTP session with retries ----------
