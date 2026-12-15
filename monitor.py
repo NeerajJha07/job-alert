@@ -421,6 +421,163 @@ def fetch_workday(name, host, tenant, site):
     return out
 
 
+def fetch_amazon():
+    """Fetches India software/data/ML roles from Amazon's public search JSON API."""
+    out, offset = [], 0
+    while offset < 400:
+        r = session.get(
+            "https://www.amazon.jobs/en/search.json",
+            params={
+                "country": "IND",
+                "category[]": ["software-development", "data-science", "machine-learning-science"],
+                "result_limit": 100,
+                "offset": offset,
+                "sort": "recent",
+            },
+            timeout=25,
+        )
+        r.raise_for_status()
+        jobs = r.json().get("jobs", [])
+        if not jobs:
+            break
+        for j in jobs:
+            jid = j.get("id_icims") or j.get("id")
+            desc = " ".join([
+                to_text(j.get("basic_qualifications")),
+                to_text(j.get("description")),
+                to_text(j.get("preferred_qualifications")),
+            ])
+            loc = j.get("normalized_location") or j.get("location") or "India"
+            out.append({
+                "id": f"amz:{jid}",
+                "company": "Amazon",
+                "title": j.get("title") or "",
+                "location": loc,
+                "url": f"https://www.amazon.jobs{j.get('job_path', '')}",
+                "date": (j.get("posted_date") or "")[:16],
+                "desc": desc,
+            })
+        offset += 100
+        if len(jobs) < 100:
+            break
+    return out
+
+
+def fetch_microsoft():
+    """Fetches India jobs from Microsoft's public careers search API."""
+    out, page = [], 1
+    while page <= 5:
+        r = session.get(
+            "https://gcsservices.careers.microsoft.com/search/api/v1/search",
+            params={
+                "lc": "India",
+                "l": "en_us",
+                "pg": page,
+                "pgSz": 100,
+                "o": "Recent",
+            },
+            timeout=25,
+        )
+        r.raise_for_status()
+        jobs = ((r.json().get("operationResult") or {}).get("result") or {}).get("jobs", [])
+        if not jobs:
+            break
+        for j in jobs:
+            props = j.get("properties") or {}
+            locs = props.get("locations") or [props.get("primaryLocation") or "India"]
+            jid = j.get("jobId")
+            out.append({
+                "id": f"msft:{jid}",
+                "company": "Microsoft",
+                "title": j.get("title") or "",
+                "location": ", ".join(l for l in locs if l) or "India",
+                "url": f"https://jobs.careers.microsoft.com/global/en/job/{jid}",
+                "date": (j.get("postingDate") or "")[:10],
+                "desc": to_text(props.get("description")),
+            })
+        page += 1
+        if len(jobs) < 100:
+            break
+    return out
+
+
+def fetch_uber():
+    """Fetches India jobs from Uber's careers JSON endpoint."""
+    r = session.post(
+        "https://www.uber.com/api/loadSearchJobsResults",
+        headers={"x-csrf-token": "x", "Content-Type": "application/json"},
+        json={
+            "limit": 200,
+            "page": 0,
+            "params": {
+                "location": [{"country": "IND"}],
+            },
+        },
+        timeout=25,
+    )
+    r.raise_for_status()
+    results = ((r.json().get("data") or {}).get("results")) or []
+    out = []
+    for j in results:
+        locs = [
+            ", ".join(p for p in [l.get("city"), l.get("countryName")] if p)
+            for l in (j.get("allLocations") or [])
+        ]
+        jid = j.get("id")
+        out.append({
+            "id": f"uber:{jid}",
+            "company": "Uber",
+            "title": j.get("title") or "",
+            "location": ", ".join(dict.fromkeys(l for l in locs if l)) or "India",
+            "url": f"https://www.uber.com/global/en/careers/list/{jid}/",
+            "date": (j.get("creationDate") or "")[:10],
+            "desc": to_text(j.get("description")),
+        })
+    return out
+
+
+def fetch_apple():
+    """Fetches India jobs from Apple's careers JSON API."""
+    out, page = [], 1
+    while page <= 5:
+        r = session.post(
+            "https://jobs.apple.com/api/v1/search",
+            json={
+                "query": "",
+                "filters": {"locations": ["postLocation-IND"]},
+                "page": page,
+                "locale": "en-us",
+                "sort": "newest",
+            },
+            timeout=25,
+        )
+        r.raise_for_status()
+        results = ((r.json().get("res") or {}).get("searchResults")) or []
+        if not results:
+            break
+        for j in results:
+            jid = j.get("positionId") or j.get("id")
+            locs = [l.get("name") for l in (j.get("locations") or []) if l.get("name")]
+            desc = " ".join([
+                to_text(j.get("jobSummary")),
+                to_text(j.get("minimumQualifications")),
+                to_text(j.get("preferredQualifications")),
+            ])
+            out.append({
+                "id": f"apple:{jid}",
+                "company": "Apple",
+                "title": j.get("postingTitle") or "",
+                "location": ", ".join(locs) or "India",
+                "url": f"https://jobs.apple.com/en-in/details/{jid}",
+                "date": (j.get("postDateInGMT") or "")[:10],
+                "desc": desc,
+            })
+        page += 1
+        if len(results) < 20:
+            break
+    return out
+
+
 # ---------- TELEGRAM ----------
 def send_telegram(text: str) -> None:
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
@@ -520,6 +677,12 @@ def build_sources() -> list:
     # silently re-baselined once instead of flooding you with alerts for older postings.
     s += [{"fn": fetch_workday, "args": cfg, "label": f"wd2/{cfg[0]}", "prefix": f"wd:{cfg[2]}:"}
           for cfg in WORKDAY]
+    s += [
+            {"fn": fetch_amazon, "args": (), "label": "custom/amazon", "prefix": "amz:"},
+            {"fn": fetch_microsoft, "args": (), "label": "custom/microsoft", "prefix": "msft:"},
+            {"fn": fetch_uber, "args": (), "label": "custom/uber", "prefix": "uber:"},
+            {"fn": fetch_apple, "args": (), "label": "custom/apple", "prefix": "apple:"},
+        ]    
     return s
 
 
