@@ -17,6 +17,8 @@ INDIA = re.compile(
 # ---- 1) What monitor.py uses today (synced with your current monitor.py) ----
 CURRENT = [
     # Greenhouse
+    ("greenhouse", "harness"),
+    ("greenhouse", "rippling"),
     ("greenhouse", "stripe"),
     ("greenhouse", "anthropic"),
     ("greenhouse", "databricks"),
@@ -76,6 +78,7 @@ CURRENT = [
 ]
 
 CURRENT_WORKDAY = [
+    ("Citrix", "cloud.wd1.myworkdayjobs.com", "cloud", "CitrixCareers"),
     ("NVIDIA", "nvidia.wd5.myworkdayjobs.com", "nvidia", "NVIDIAExternalCareerSite"),
     ("Salesforce", "salesforce.wd12.myworkdayjobs.com", "salesforce", "External_Career_Site"),
     ("Mastercard", "mastercard.wd1.myworkdayjobs.com", "mastercard", "CorporateCareers"),
@@ -137,7 +140,7 @@ CANDIDATES = [
     "gojek", "lenskart", "nykaa", "ola", "rapido", "physicswallah", "upgrad",
     "spotify", "yelp", "zalando", "agoda", "booking", "bytedance",
     "doordash", "truecaller", "zoom", "groupon", "chegg", "fastretailing",
-    "arcesium", "deshaw", "towerresearch", "worldquant",
+    "arcesium", "deshaw", "towerresearch", "worldquant","indeed",
 ]
 
 
