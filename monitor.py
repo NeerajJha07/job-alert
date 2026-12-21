@@ -447,6 +447,8 @@ def fetch_workday(name, host, tenant, site):
     return out
 
 
+
+
 def fetch_amazon():
     """Fetches India software/data/ML roles from Amazon's public search JSON API."""
     out, offset = [], 0
@@ -487,7 +489,49 @@ def fetch_amazon():
         if len(jobs) < 100:
             break
     return out
+import html
+import re
 
+_ATLASSIAN_JOB_LINK_RE = re.compile(
+    r'href="(?:https://www\.atlassian\.com)?(/company/careers/details/(\d+))"[^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL,
+)
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def fetch_atlassian():
+    """Fetches India engineering roles from Atlassian's SSR careers page."""
+    out = []
+    seen_ids = set()
+
+    r = session.get(
+        "https://www.atlassian.com/company/careers/all-jobs",
+        params={"team": "Engineering", "location": "India"},
+        timeout=25,
+    )
+    r.raise_for_status()
+
+    for rel_url, jid, raw_inner in _ATLASSIAN_JOB_LINK_RE.findall(r.text):
+        if jid in seen_ids:
+            continue
+
+        title = html.unescape(_TAG_RE.sub(" ", raw_inner))
+        title = re.sub(r"\s+", " ", title).strip()
+        if not title or len(title) < 3:
+            continue
+
+        seen_ids.add(jid)
+        out.append({
+            "id": f"atl:{jid}",
+            "company": "Atlassian",
+            "title": title,
+            "location": "India",
+            "url": f"https://www.atlassian.com{rel_url}",
+            "date": "",
+            "desc": "",
+        })
+
+    return out
 
 import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
