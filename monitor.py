@@ -719,7 +719,7 @@ def build_sources() -> list:
     s += [{"fn": fetch_workday, "args": cfg, "label": f"wd2/{cfg[0]}", "prefix": f"wd:{cfg[2]}:"}
           for cfg in WORKDAY]
     s += [
-            {"fn": fetch_amazon, "args": (), "label": "custom/amazon", "prefix": "amz:"},
+            # {"fn": fetch_amazon, "args": (), "label": "custom/amazon", "prefix": "amz:"},
             {"fn": fetch_microsoft, "args": (), "label": "custom/microsoft", "prefix": "msft:"},
             {"fn": fetch_uber, "args": (), "label": "custom/uber", "prefix": "uber:"},
             {"fn": fetch_apple, "args": (), "label": "custom/apple", "prefix": "apple:"},
